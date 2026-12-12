@@ -2,11 +2,12 @@ import React, { useState, useEffect } from "react";
 import { Container, Row } from "react-bootstrap";
 import Button from "react-bootstrap/Button";
 import Particle from "../Particle";
-import pdf from "../../Assets/AKASH_SHARMA_CV.pdf";
 import { AiOutlineDownload } from "react-icons/ai";
-import { Document, Page, pdfjs } from "react-pdf";
-import "react-pdf/dist/esm/Page/AnnotationLayer.css";
-pdfjs.GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjs.version}/pdf.worker.min.js`;
+
+// Google Drive file ID of the resume. To update the resume later, change only this value.
+const RESUME_ID = "1hZ25W_Y3-qe9AwnFiu5chP_2k1RKIcrg";
+const resumePreview = `https://drive.google.com/file/d/${RESUME_ID}/preview`;
+const resumeDownload = `https://drive.google.com/uc?export=download&id=${RESUME_ID}`;
 
 function ResumeNew() {
   const [width, setWidth] = useState(1200);
@@ -18,39 +19,42 @@ function ResumeNew() {
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
+  const DownloadButton = () => (
+    <Row style={{ justifyContent: "center", position: "relative" }}>
+      <Button
+        variant="primary"
+        href={resumeDownload}
+        target="_blank"
+        rel="noopener noreferrer"
+        style={{ maxWidth: "250px" }}
+      >
+        <AiOutlineDownload />
+        &nbsp;Download CV
+      </Button>
+    </Row>
+  );
+
   return (
     <div>
       <Container fluid className="resume-section">
         <Particle />
-        <Row style={{ justifyContent: "center", position: "relative" }}>
-          <Button
-            variant="primary"
-            href={pdf}
-            target="_blank"
-            style={{ maxWidth: "250px" }}
-          >
-            <AiOutlineDownload />
-            &nbsp;Download CV
-          </Button>
+        <DownloadButton />
+
+        <Row className="resume" style={{ justifyContent: "center" }}>
+          <iframe
+            src={resumePreview}
+            title="Akash Sharma CV"
+            allow="autoplay"
+            style={{
+              width: width > 786 ? "900px" : "95vw",
+              height: width > 786 ? "1150px" : "600px",
+              border: "none",
+              maxWidth: "100%",
+            }}
+          />
         </Row>
 
-        <Row className="resume">
-          <Document file={pdf} className="d-flex justify-content-center">
-            <Page pageNumber={1} scale={width > 786 ? 1.7 : 0.6} />
-          </Document>
-        </Row>
-
-        <Row style={{ justifyContent: "center", position: "relative" }}>
-          <Button
-            variant="primary"
-            href={pdf}
-            target="_blank"
-            style={{ maxWidth: "250px" }}
-          >
-            <AiOutlineDownload />
-            &nbsp;Download CV
-          </Button>
-        </Row>
+        <DownloadButton />
       </Container>
     </div>
   );
