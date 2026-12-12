@@ -48,7 +48,7 @@ function Projects() {
               isBlog={false}
               title="Agent Nexus : Agentic AI Platform with MCP & RAG"
               description="A multi-agent platform orchestrated via LangGraph integrating multiple Model Context Protocol (MCP) servers for tool discovery, multi-step execution, and document-grounded question answering. Features hybrid RAG with BM25 + dense vector embeddings, cross-encoder reranking, source citations, permission-controlled tool execution, human-in-the-loop approvals, persistent agent state, and execution tracing."
-              ghLink="https://github.com/AkashAero1"
+              ghLink="https://github.com/AkashAero1/Agent_Nexus"
             />
           </Col>
 
@@ -58,7 +58,7 @@ function Projects() {
               isBlog={false}
               title="EvalForge : LLM Evaluation & Regression Testing"
               description="An automated LLM evaluation framework scoring model outputs on faithfulness, relevance, correctness, and hallucination across 100 test cases using RAGAS metrics orchestrated via LangGraph. Implements synthetic test-data generation pipelines for systematic stress testing and integrates LangSmith for granular tracing, prompt versioning, and side-by-side benchmarking."
-              ghLink="https://github.com/AkashAero1"
+              ghLink="https://github.com/AkashAero1/EvalForge"
             />
           </Col>
 
