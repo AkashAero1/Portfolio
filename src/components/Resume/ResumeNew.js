@@ -40,7 +40,12 @@ function ResumeNew() {
         <Particle />
         <DownloadButton />
 
-        <Row className="resume" style={{ justifyContent: "center" }}>
+        {/* position + zIndex lift the viewer above the fixed full-screen
+            particles canvas, which otherwise swallows every click and scroll */}
+        <Row
+          className="resume"
+          style={{ justifyContent: "center", position: "relative", zIndex: 1 }}
+        >
           <iframe
             src={resumePreview}
             title="Akash Sharma CV"
